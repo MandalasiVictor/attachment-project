@@ -1,0 +1,70 @@
+{% extends 'layouts/base.html' %}
+
+{% load static %}
+
+{% block navigation %}
+<div class="nk-content-body">
+    <div class="nk-block-head nk-block-head-sm">
+        <div class="nk-block-between py-3 px-3 bg-light rounded-3">
+            <div class="nk-block-head-content">
+                <h3 class="nk-block-title page-title">Spam Detector</h3>
+                <div class="nk-block-des text-soft">
+                    <!-- Add any description or additional information here if needed -->
+                </div>
+            </div><!-- .nk-block-head-content -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+    .card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin: 20px auto;
+        padding: 20px;
+        max-width: 600px;
+        text-align: center;
+    }
+    .result {
+        margin-top: 20px;
+        text-align: center;
+    }
+    .result h1 {
+        font-size: 36px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    .result a {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+    .result a:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="card">
+    <div class="result">
+        {% if prediction == 'spam' %}
+            <h1>The message is considered as spam.</h1>
+        {% else %}
+            <h1>The message is not considered as spam.</h1>
+        {% endif %}
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Back</a>
+    </div>
+</div>
+{% endblock %}
